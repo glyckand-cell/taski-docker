@@ -16,15 +16,24 @@ services:
     env_file: .env
     volumes:
       - pg_data_production:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-postgres}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
   backend:
+    build: ./backend
     image: glyck/taski_backend  # Загрузка с Docker Hub
     restart: unless-stopped
     env_file: .env
     volumes:
       - static_volume:/backend_static
     depends_on:
-      - db
+      db:
+        condition: service_healthy
   frontend:
+    build: ./frontend
     image: glyck/taski_frontend  # Загрузка с Docker Hub
     restart: unless-stopped
     env_file: .env
@@ -32,6 +41,7 @@ services:
     volumes:
       - static_volume:/frontend_static
   gateway:
+    build: ./gateway
     image: glyck/taski_gateway  # Загрузка с Docker Hub
     restart: unless-stopped
     env_file: .env
