@@ -16,8 +16,12 @@ ALLOWED_HOSTS = [
     'taski-docker.nomorepartiesspace.ru'
 ]
 
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+CSRF_COOKIE_SECURE = True
+SESSION_COOKIE_SECURE = True
+
 CSRF_TRUSTED_ORIGINS = [
-    'http://taski-docker.nomorepartiesspace.ru',
+    'https://taski-docker.nomorepartiesspace.ru',
     'http://localhost:8000',
 ]
 
