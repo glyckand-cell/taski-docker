@@ -17,7 +17,7 @@ ALLOWED_HOSTS = [
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    'taski-docker.nomorepartiesspace.ru',
+    'http://taski-docker.nomorepartiesspace.ru',
     'http://localhost:8000',
 ]
 
